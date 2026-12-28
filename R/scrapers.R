@@ -257,3 +257,43 @@ scrape_voting_systems <- function() {
 
   return(voting_system)
 }
+
+scrape_entries <- function(years = resc::get_years()$all) {
+  msg <- ""
+  n_entries <- 0L
+
+  cli::cli_progress_step("Scraping entry info{msg}",
+                         msg_done = "Scraped info on {n_entries} entries", ,
+                         msg_failed = "Failed to scrape info on entries..",
+                         spinner = TRUE
+  )
+
+
+  for (this_year in years) {
+    msg <- glue::glue(" for {this_year}")
+
+    cli::cli_progress_update()
+
+    page_title <- glue::glue("/wiki/Eurovision_Song_Contest_{this_year}")
+
+    html_page <- request_content_page(
+      page = page_title,
+      api = "wiki",
+      list(
+        action = "parse",
+        format = "json",
+        page   = page_title,
+        prop   = "text"
+      )
+    ) |>
+      json_to_html() |>
+      rvest::read_html()
+
+    html_table <- html_page |>
+      rvest::html_elements(xpath = '//caption[contains(., "Participants")]/parent::node()')
+
+    table_entries <- html_table |>
+      rvest::html_table() |>
+      janitor::clean_names()
+  }
+}
