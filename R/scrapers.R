@@ -263,9 +263,9 @@ scrape_entries <- function(years = resc::get_years()$all) {
   n_entries <- 0L
 
   cli::cli_progress_step("Scraping entry info{msg}",
-                         msg_done = "Scraped info on {n_entries} entries", ,
-                         msg_failed = "Failed to scrape info on entries..",
-                         spinner = TRUE
+    msg_done = "Scraped info on {n_entries} entries", ,
+    msg_failed = "Failed to scrape info on entries..",
+    spinner = TRUE
   )
 
 
