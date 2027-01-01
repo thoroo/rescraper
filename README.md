@@ -6,9 +6,11 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/thoroo/rescraper/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/thoroo/rescraper/actions/workflows/R-CMD-check.yaml)
+[![R-4.6.2](https://img.shields.io/badge/R%20tested-4.6.2-276DC3)](https://github.com/thoroo/rescraper/actions/runs/52319121287)
+[![MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE.md)
 <!-- badges: end -->
 
-**! Currently still in early development !**
+> 🚧 **This package is in early development.**
 
 Scrapes Eurovision Song Contest (ESC) data across several different
 categories. This packages is not meant to be used for general use as the
