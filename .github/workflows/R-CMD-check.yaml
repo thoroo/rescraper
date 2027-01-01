@@ -3,8 +3,22 @@
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - '**.[mM][dD]'
+      - '**.[qQrR][mM][dD]'
+      - '**.[rR]markdown'
+      - '**.[rR]nw'
+      - 'docs/**'
+      - 'man/**'
   pull_request:
     branches: [main, master]
+    paths-ignore:
+      - '**.[mM][dD]'
+      - '**.[qQrR][mM][dD]'
+      - '**.[rR]markdown'
+      - '**.[rR]nw'
+      - 'docs/**'
+      - 'man/**'
 
 name: R-CMD-check
 
