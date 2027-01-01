@@ -3,3 +3,6 @@
 ^LICENSE\.md$
 ^README\.Rmd$
 ^\.github$
+^renv$
+^renv\.lock$
+^_dependencies\.R$
